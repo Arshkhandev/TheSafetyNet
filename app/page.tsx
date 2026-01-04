@@ -14,6 +14,7 @@ import {
   Landmark,
   TrendingUp,
 } from "lucide-react";
+import FeaturedSafetynet from "./components/LovedByDisciplinedSavers";
 
 
 export default function Home() {
@@ -83,7 +84,7 @@ export default function Home() {
 {/* SAFETYNET TRUST BAR */}
 {/* WHY CHOOSE THE SAFETYNET */}
 {/* WHY SAFETYNET – STATEMENT GRID */}
-<LovedByDisciplinedSavers/>
+<FeaturedSafetynet/>
 
 {/* HOW SAFETYNET WORKS – STATEMENT GRID */}
 <section className="relative z-10 py-28 px-4 bg-violet-50/30 overflow-hidden">
@@ -94,7 +95,7 @@ export default function Home() {
       <h2 className="text-xl sm:text-2xl md:text-3xl
                      font-semibold text-center
                      text-gray-900 uppercase tracking-wide">
-        How Safetynet Works
+        How Safetynet <span className="text-violet-600">Works..</span>
       </h2>
     </Reveal>
 
