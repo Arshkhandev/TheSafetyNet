@@ -2,53 +2,49 @@
 
 export default function BackgroundBlobs() {
   return (
-    <div className="pointer-events-none absolute inset-0 z-0">
-      
+    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+
       {/* TOP LEFT */}
       <div
         className="
-          absolute top-[5%] left-[5%]
-          h-60 w-60
+          absolute top-[-15%] left-[-15%]
+          h-120 w-120
           rounded-full
-          bg-blue-400/10
-          blur-[120px]
-          animate-blob
+          bg-purple-300/20 md:bg-purple-300/40
+          blur-[180px]
         "
       />
 
       {/* TOP RIGHT */}
       <div
         className="
-          absolute top-[20%] right-[5%]
-          h-80 w-80
+          absolute top-[10%] right-[-15%]
+          h-124 w-124
           rounded-full
-          bg-emerald-400/10
-          blur-[140px]
-          animate-blob animation-delay-2000
+          bg-pink-300/15 md:bg-pink-300/35
+          blur-[200px]
         "
       />
 
       {/* MID */}
       <div
         className="
-          absolute top-[55%] left-[30%]
-          h-75 w-75
+          absolute top-[50%] left-[20%]
+          h-103 w-103
           rounded-full
-          bg-indigo-400/10
-          blur-[140px]
-          animate-blob animation-delay-4000
+          bg-purple-200/15 md:bg-purple-200/35
+          blur-[220px]
         "
       />
 
       {/* BOTTOM */}
       <div
         className="
-          absolute bottom-[10%] right-[20%]
-          h-70 w-70
+          absolute bottom-[-20%] right-[10%]
+          h-105 w-105
           rounded-full
-          bg-sky-400/10
-          blur-[140px]
-          animate-blob animation-delay-6000
+          bg-pink-200/15 md:bg-pink-200/35
+          blur-[200px]
         "
       />
     </div>

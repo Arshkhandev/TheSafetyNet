@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+h1, h2, h3 {
+  font-family: "Poppins", sans-serif;
+}
+body, p, button, input {
+  font-family: "Inter", sans-serif;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;

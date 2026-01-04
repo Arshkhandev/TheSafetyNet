@@ -7,37 +7,41 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className="w-full border-b border-gray-200 bg-white">
-      <div className="md:mx-auto max-w-7xl px-4">
-        {/* Logo left we should give in future */}
+    <nav className="w-full border-b border-purple-100 bg-white/80 backdrop-blur-md">
+      <div className="max-w-7xl mx-auto px-4">
+        {/* Main row */}
         <div className="flex h-16 items-center justify-between">
           
-       
-          <Link href="/" className="text-xl font-semibold text-gray-900 ">
-            Savora
+          {/* Logo */}
+          <Link
+            href="/"
+            className="text-xl font-semibold bg-linear-to-r from-purple-600 to-pink-500 bg-clip-text text-transparent"
+          >
+            theSafetyNet
           </Link>
 
-        
-          <div className="hidden md:flex items-center gap-4">
+          {/* Desktop buttons */}
+          <div className="hidden md:flex items-center gap-3">
             <Link
-              href={"/login"}
-              className="text-sm font-medium rounded-md px-4 py-2 bg-gray-900 hover:text-white hover:bg-gray-700"
+              href="/login"
+              className="text-sm  px-4 py-2 rounded-md  text-white bg-violet-500 hover:bg-violet-600"
             >
               Login
             </Link>
 
             <Link
-              href={"/signup"}
-              className="rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-700"
+              href="/signup"
+              className="text-sm font-medium px-4 py-2 rounded-md text-white
+                         bg-violet-500 hover:bg-violet-600"
             >
               Sign Up
             </Link>
           </div>
 
-        
+          {/* Mobile menu icon */}
           <button
             onClick={() => setOpen(!open)}
-            className="md:hidden text-gray-700 focus:outline-none"
+            className="md:hidden text-2xl text-gray-700"
             aria-label="Toggle menu"
           >
             ☰
@@ -45,12 +49,14 @@ export default function Navbar() {
         </div>
       </div>
 
+      {/* Mobile menu */}
       {open && (
-        <div className="md:hidden border-t border-gray-200 bg-white px-4 py-4">
+        <div className="md:hidden border-t border-purple-100 bg-white px-4 py-4">
           <div className="flex flex-col gap-3">
             <Link
               href="/login"
-              className="text-sm font-medium text-center px-4 py-2 bg-blue-400 rounded-md"
+              className="text-sm font-medium text-center px-4 py-2
+                         rounded-md bg-violet-600 text-white"
               onClick={() => setOpen(false)}
             >
               Login
@@ -58,7 +64,8 @@ export default function Navbar() {
 
             <Link
               href="/signup"
-              className="rounded-md bg-blue-400 px-4 py-2 text-sm font-medium text-white text-center"
+              className="text-sm font-medium text-center px-4 py-2 rounded-md text-white
+                         bg-violet-600"
               onClick={() => setOpen(false)}
             >
               Sign Up
