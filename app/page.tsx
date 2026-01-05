@@ -292,7 +292,7 @@ export default function Home() {
     {/* Cards */}
     <div className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-8 ">
 
-      <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100  hover:translate-y-2 transition-all">
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100  hover:translate-y-2">
         <h3 className="font-semibold text-lg text-gray-900">
           Unique Referral Links
         </h3>
