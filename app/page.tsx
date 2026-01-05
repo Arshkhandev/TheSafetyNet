@@ -28,7 +28,7 @@ export default function Home() {
 
       {/* HERO SECTION */}
      {/* HERO */}
-<section className="relative z-10 px-4 pt-12 md:pt-36 pb-24">
+<section className="relative z-10 px-4 pt-12  md:pt-36 pb-24">
   <div className="max-w-6xl mx-auto text-center">
 
     {/* Headline */}

@@ -99,7 +99,43 @@ export default function FAQSection() {
           })}
         </div>
 
-      
+      {/* Still have questions */}
+<Reveal>
+  <div className="mt-20 rounded-2xl bg-violet-50/60 px-6 py-12 text-center border border-violet-100">
+    
+    {/* Avatars */}
+    <div className="flex justify-center -space-x-2 mb-4">
+      <div className="h-9 w-9 rounded-full bg-gray-300 border-2 border-white"></div>
+      <div className="h-9 w-9 rounded-full bg-gray-400 border-2 border-white"></div>
+    </div>
+
+    {/* Text */}
+    <h3 className="text-lg font-semibold text-gray-900">
+      Still have questions?
+    </h3>
+
+    <p className="mt-2 text-sm text-gray-600 max-w-md mx-auto">
+      Can’t find the answer you’re looking for? Our team is happy to help you
+      understand SafetyNet better.
+    </p>
+
+    {/* Button */}
+    <div className="mt-6">
+      <a
+        href="mailto:support@safetynet.com"
+        className="
+          inline-flex items-center justify-center
+          rounded-lg bg-violet-600 px-6 py-2.5
+          text-sm font-medium text-white
+          transition hover:bg-violet-700
+        "
+      >
+        Send us an email
+      </a>
+    </div>
+  </div>
+</Reveal>
+
 
       </div>
     </section>

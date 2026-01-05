@@ -53,7 +53,7 @@ export default function FeaturedSafetynet() {
           <FeatureCard
             icon={<BadgeCheck size={20} />}
             title="Income Verified Access"
-            text="Only users with verified income sources can join, improving trust and long-term outcomes."
+            text="Only users with verified income sources can join, improving trust and long-term outcomes enables trust and healthy relationship."
           />
 
           <FeatureCard
@@ -65,7 +65,7 @@ export default function FeaturedSafetynet() {
           <FeatureCard
             icon={<Lock size={20} />}
             title="Locked Retirement"
-            text="Retirement funds remain locked until maturity, ensuring true long-term financial security."
+            text="Retirement funds remain locked until maturity, ensuring true long-term financial security and secure future of individual."
           />
 
           <FeatureCard

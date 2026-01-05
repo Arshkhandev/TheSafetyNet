@@ -24,7 +24,23 @@ button, input, textarea {
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --brand: #f59beb;
 }
+
+/* Replace all violet utilities logically */
+.bg-violet-600 {
+  background-color: var(--brand) !important;
+}
+
+.text-violet-600 {
+  color: var(--brand) !important;
+}
+
+.border-violet-100 {
+  border-color: color-mix(in srgb, var(--brand) 20%, white) !important;
+}
+
+
 
 @theme inline {
   --color-background: var(--background);

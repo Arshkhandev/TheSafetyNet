@@ -25,7 +25,7 @@ export default function Subscription() {
               <p className="mt-4 text-4xl font-bold text-gray-900">$0</p>
               <p className="mt-2 text-gray-500">Perfect to get started</p>
 
-              <button className="mt-6 w-full rounded-full border border-gray-300 py-3 text-sm font-medium hover:bg-gray-100 transition">
+              <button className="mt-6 w-full rounded-full text-violet-600 border border-gray-300 py-3 text-sm font-medium hover:bg-gray-100 transition">
                 Get started
               </button>
 

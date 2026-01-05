@@ -38,7 +38,7 @@ export default function DashboardPreview() {
                   key={i}
                   className={`rounded-md px-3 py-2 text-sm ${
                     i === 0
-                      ? "bg-purple-100 text-purple-700 font-medium"
+                      ? " bg-(--brand) font-medium"
                       : "text-gray-600"
                   }`}
                 >
