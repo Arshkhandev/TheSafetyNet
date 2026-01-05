@@ -1,18 +1,26 @@
-import type { Metadata } from "next";
 import "./globals.css";
-import { Inter, Poppins } from "next/font/google";
+import { Playfair_Display, Inter } from "next/font/google";
 
-const inter = Inter({ subsets: ["latin"], weight: ["300","400","500","600","700"] });
-const poppins = Poppins({ subsets: ["latin"], weight: ["400","500","600","700"] });
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-playfair",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-inter",
+});
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html lang="en" >
-      <body className={`${inter.className} font-sans`} >
+    <html lang="en">
+      <body className={`${inter.variable} ${playfair.variable}`}>
         {children}
       </body>
     </html>

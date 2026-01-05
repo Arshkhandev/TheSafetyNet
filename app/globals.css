@@ -1,11 +1,25 @@
 @import "tailwindcss";
 
-h1, h2, h3 {
-  font-family: "Poppins", sans-serif;
+
+/* Base font (body & UI) */
+html, body {
+  font-family: var(--font-inter), sans-serif;
+  color: #111;
+  background: #fff;
 }
-body, p, button, input {
-  font-family: "Inter", sans-serif;
+
+/* Luxury headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-playfair), serif;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
+
+/* Optional: buttons & inputs stay clean */
+button, input, textarea {
+  font-family: var(--font-inter), sans-serif;
+}
+
 
 :root {
   --background: #ffffff;

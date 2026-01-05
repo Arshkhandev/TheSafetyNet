@@ -53,7 +53,7 @@ export default function FAQSection() {
         </Reveal>
 
         {/* FAQ list */}
-        <div className="mt-14 border-t border-gray-200">
+        <div className="mt-14 border-t px-5 border-gray-200">
           {faqs.map((item, i) => {
             const isOpen = openIndex === i;
 

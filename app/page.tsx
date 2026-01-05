@@ -28,7 +28,7 @@ export default function Home() {
 
       {/* HERO SECTION */}
      {/* HERO */}
-<section className="relative z-10 px-4 pt-28 md:pt-36 pb-24">
+<section className="relative z-10 px-4 pt-12 md:pt-36 pb-24">
   <div className="max-w-6xl mx-auto text-center">
 
     {/* Headline */}
@@ -87,7 +87,7 @@ export default function Home() {
 <FeaturedSafetynet/>
 
 {/* HOW SAFETYNET WORKS – STATEMENT GRID */}
-<section className="relative z-10 px-4 bg-violet-50/30 overflow-hidden">
+<section className="relative z-10 px-4 mb-20 bg-violet-50/30 overflow-hidden">
   <div className="max-w-6xl mx-auto">
 
     {/* Heading */}
