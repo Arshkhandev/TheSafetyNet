@@ -17,7 +17,7 @@ export default function Subscription() {
           </p>
 
           {/* Cards */}
-          <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-xl mx-auto">
+          <div className="mt-16 grid grid-cols-2 md:grid-cols-2 gap-8 max-w-xl mx-auto">
 
             {/* FREE PLAN */}
             <div className="rounded-2xl border border-gray-200 p-8 text-center bg-white">
