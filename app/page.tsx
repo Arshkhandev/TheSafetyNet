@@ -87,7 +87,7 @@ export default function Home() {
 <FeaturedSafetynet/>
 
 {/* HOW SAFETYNET WORKS – STATEMENT GRID */}
-<section className="relative z-10 py-28 px-4 bg-violet-50/30 overflow-hidden">
+<section className="relative z-10 px-4 bg-violet-50/30 overflow-hidden">
   <div className="max-w-6xl mx-auto">
 
     {/* Heading */}

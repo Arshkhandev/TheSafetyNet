@@ -42,7 +42,7 @@ export default function FeaturedSafetynet() {
         </Reveal>
 
         {/* Cards */}
-        <div className="mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className=" mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
 
           <FeatureCard
             icon={<Hourglass size={20} />}

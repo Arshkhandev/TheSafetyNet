@@ -30,7 +30,7 @@ export default function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section className="relative z-10 mb-20 px-4 bg-white">
+    <section className="relative py-15 z-10 mb-20 px-4 bg-white">
       <div className="max-w-4xl mx-auto">
 
         {/* Header */}
