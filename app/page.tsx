@@ -255,6 +255,74 @@ export default function Home() {
   </div>
 </section>
 
+<section className="relative z-10 py-24 px-6 mb-20">
+  <div className="max-w-6xl mx-auto">
+
+    {/* Content wrapper (adds contrast) */}
+    <div className="max-w-4xl mx-auto text-center bg-white/70 backdrop-blur
+      rounded-3xl px-8 py-14">
+
+      {/* Label */}
+<span className="
+  inline-flex items-center
+  mb-4 px-4 py-1
+  text-xs font-semibold uppercase tracking-wide
+  rounded-full
+  text-violet-600
+  bg-[rgba(245,155,235,0.2)]
+">
+  Referrals
+</span>
+
+
+
+      {/* Heading */}
+      <h2 className="text-3xl md:text-4xl font-semibold leading-tight text-gray-900">
+        Invite Others to SafetyNet
+      </h2>
+
+      {/* Paragraph */}
+      <p className="mt-5 text-gray-600 text-base leading-relaxed max-w-2xl mx-auto">
+        Invite trusted individuals using your unique referral link.
+        SafetyNet does not offer monetary rewards. Referral data is used
+        solely for platform insights and recognition.
+      </p>
+    </div>
+
+    {/* Cards */}
+    <div className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-8 ">
+
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100  hover:translate-y-2 transition-all">
+        <h3 className="font-semibold text-lg text-gray-900">
+          Unique Referral Links
+        </h3>
+        <p className="mt-2 text-sm text-gray-600">
+          Each user receives a personal referral link to invite others securely.
+        </p>
+      </div>
+
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100  hover:translate-y-2 transition-all">
+        <h3 className="font-semibold text-lg text-gray-900">
+          No Monetary Incentives
+        </h3>
+        <p className="mt-2 text-sm text-gray-600">
+          SafetyNet prioritizes disciplined growth over reward-based referrals.
+        </p>
+      </div>
+
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100  hover:translate-y-2 transition-all">
+        <h3 className="font-semibold text-lg text-gray-900">
+          Recognition & Insights
+        </h3>
+        <p className="mt-2 text-sm text-gray-600">
+          Referral data helps improve the platform and recognize contributors.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 
 <FAQSection/>
 
