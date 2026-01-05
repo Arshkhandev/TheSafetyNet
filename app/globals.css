@@ -9,7 +9,7 @@ html, body {
 }
 
 /* Luxury headings */
-h1, h2, h3, h4, h5, h6 {
+span,h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-playfair), serif;
   font-weight: 600;
   letter-spacing: 0.02em;

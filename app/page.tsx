@@ -255,7 +255,7 @@ export default function Home() {
   </div>
 </section>
 
-<section className="relative z-10 py-24 px-6 mb-20">
+<section className="relative z-10  px-6 mb-20">
   <div className="max-w-6xl mx-auto">
 
     {/* Content wrapper (adds contrast) */}
@@ -266,7 +266,7 @@ export default function Home() {
 <span className="
   inline-flex items-center
   mb-4 px-4 py-1
-  text-xs font-semibold uppercase tracking-wide
+  text-xl font-semibold uppercase tracking-wide
   rounded-full
   text-violet-600
   bg-[rgba(245,155,235,0.2)]
