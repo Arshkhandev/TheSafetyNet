@@ -35,7 +35,7 @@ export default function SignupPage() {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-gradient-to-br from-violet-50 via-white to-purple-50 px-4">
+    <main className="min-h-screen flex items-center justify-center bg-linear-to-br from-violet-50 via-white to-purple-50 px-4">
       
       {/* Card */}
       <div className="w-full max-w-md bg-white/80 backdrop-blur-xl border border-violet-100 rounded-3xl shadow-xl p-8">
