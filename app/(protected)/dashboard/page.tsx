@@ -1,7 +1,7 @@
 "use client";
 
-import Reveal from "./Reveal";
-import BackgroundBlobs from "./BackgroundBlobs";
+import Reveal from "../../components/Reveal";
+import BackgroundBlobs from "../../components/BackgroundBlobs";
 export default function DashboardPreview() {
   return (
     

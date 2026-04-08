@@ -1,7 +1,7 @@
 import Navbar from "./components/Navbar";
 import Reveal from "./components/Reveal";
 import BackgroundBlobs from "./components/BackgroundBlobs";
-import DashboardPreview from "./components/Dashboard";
+import DashboardPreview from "./(protected)/dashboard/page";
 import Fotter from "./components/Fotter";
 import { FaQ } from "react-icons/fa6";
 import FAQSection from "./components/Faq";
