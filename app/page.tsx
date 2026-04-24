@@ -1,7 +1,6 @@
 import Navbar from "./components/Navbar";
 import Reveal from "./components/Reveal";
 import BackgroundBlobs from "./components/BackgroundBlobs";
-import DashboardPreview from "./(protected)/dashboard/page";
 import Fotter from "./components/Fotter";
 import { FaQ } from "react-icons/fa6";
 import FAQSection from "./components/Faq";
@@ -73,7 +72,49 @@ export default function Home() {
     </Reveal>
 
     {/* DASHBOARD MOCK */}
-   <DashboardPreview/>
+    <Reveal>  {/* STATIC FAKE DASHBOARD PREVIEW */}
+<div className="mt-16 rounded-2xl border border-gray-200 bg-white/80 shadow-xl p-4 sm:p-8 text-left w-full max-w-4xl mx-auto">
+
+  {/* Header */}
+  <div className="mb-6 flex items-start justify-between gap-4">
+    <div>
+      <h2 className="text-lg sm:text-2xl font-semibold text-gray-900">Welcome, Alex Johnson 👋</h2>
+      <p className="text-gray-400 text-xs sm:text-sm mt-1">alex@example.com</p>
+    </div>
+    <div className="rounded-lg bg-violet-600 px-3 py-2 text-xs sm:text-sm font-medium text-white cursor-default whitespace-nowrap">
+      Log out
+    </div>
+  </div>
+
+  {/* Stats */}
+  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+    {[
+      ["Total Balance", "$5,650"],
+      ["Monthly Savings", "$260"],
+      ["Goal Progress", "72%"],
+    ].map(([label, value]) => (
+      <div key={label} className="rounded-xl border border-gray-100 bg-gray-50 p-4">
+        <p className="text-xs text-gray-500">{label}</p>
+        <p className="mt-2 text-xl sm:text-2xl font-semibold text-gray-900">{value}</p>
+      </div>
+    ))}
+  </div>
+
+  {/* Recent Activity */}
+  <div className="rounded-xl border border-gray-100 bg-gray-50 p-4 sm:p-5">
+    <p className="text-sm font-semibold text-gray-800 mb-4">Recent Activity</p>
+    {[
+      ["Salary credited", "+ $2,000"],
+      ["Savings deposit", "- $400"],
+      ["Emergency withdrawal", "- $150"],
+    ].map(([label, amount]) => (
+      <div key={label} className="flex justify-between items-center text-xs sm:text-sm py-2 border-b border-gray-100 last:border-0">
+        <span className="text-gray-600">{label}</span>
+        <span style={{ color: "#7c3aed", fontWeight: 500 }}>{amount}</span>
+      </div>
+    ))}
+  </div>
+</div></Reveal>
 
   </div>
 </section>

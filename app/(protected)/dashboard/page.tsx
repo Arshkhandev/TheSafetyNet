@@ -1,110 +1,106 @@
-"use client";
+import { createServerSupabase } from "@/app/lib/superbase-server";
+import { redirect } from "next/navigation";
+import LogoutButton from "@/app/components/LogOutButton";
+import AddTransactionModal from "@/app/components/AddTransactionModal";
+import SetGoalModal from "@/app/components/SetGoalModal";
+import TransactionList from "@/app/components/TransactionList";
 
-import Reveal from "../../components/Reveal";
-import BackgroundBlobs from "../../components/BackgroundBlobs";
-export default function DashboardPreview() {
+export default async function DashboardPage() {
+  const supabase = await createServerSupabase();
+
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect("/login");
+
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("*")
+    .eq("id", user.id)
+    .single();
+
+  const { data: transactions } = await supabase
+    .from("transactions")
+    .select("*")
+    .eq("user_id", user.id)
+    .order("created_at", { ascending: false });
+
+  const { data: goal } = await supabase
+    .from("goals")
+    .select("*")
+    .eq("user_id", user.id)
+    .single();
+
+  // All-time balance
+  const totalIncome = transactions
+    ?.filter(t => t.type === "income")
+    .reduce((sum, t) => sum + t.amount, 0) ?? 0;
+  const totalExpense = transactions
+    ?.filter(t => t.type === "expense")
+    .reduce((sum, t) => sum + t.amount, 0) ?? 0;
+  const totalBalance = totalIncome - totalExpense;
+
+  // This month's savings only
+  const now = new Date();
+  const thisMonthTx = transactions?.filter(t => {
+    const d = new Date(t.created_at);
+    return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+  }) ?? [];
+  const monthlyIncome  = thisMonthTx.filter(t => t.type === "income").reduce((s, t) => s + t.amount, 0);
+  const monthlyExpense = thisMonthTx.filter(t => t.type === "expense").reduce((s, t) => s + t.amount, 0);
+  const monthlySavings = monthlyIncome - monthlyExpense;
+
+  const goalTarget   = goal?.target_amount ?? 5000;
+  const goalProgress = goalTarget > 0
+    ? Math.min(Math.round((totalBalance / goalTarget) * 100), 100)
+    : 0;
+
   return (
-    
-    <Reveal>
-      <div className="relative mx-auto mt-16 w-full max-w-5xl">
+    <div className="min-h-screen bg-gray-50 p-4 sm:p-8">
 
-        {/* Card */}
-        <div
-          className="rounded-2xl border border-gray-200 bg-white
-                     shadow-xl overflow-hidden"
-        >
-          {/* Top Bar */}
-          <div className="flex items-center justify-between px-6 py-4 border-b">
-            <div className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
-              <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
-              <span className="h-2.5 w-2.5 rounded-full bg-green-400" />
-            </div>
-
-            <p className="text-sm font-medium text-gray-700">
-              theSafetyNet Dashboard
-            </p>
-
-            <div className="h-3 w-20 rounded bg-gray-200" />
-          </div>
-
-          {/* Body */}
-          <div className="grid grid-cols-1 md:grid-cols-4">
-
-            {/* Sidebar */}
-            <aside className="hidden md:block border-r bg-gray-50 p-5 space-y-4">
-              {["Dashboard", "Savings", "Goals", "Settings"].map((item, i) => (
-                <div
-                  key={i}
-                  className={`rounded-md px-3 py-2 text-sm ${
-                    i === 0
-                      ? " bg-(--brand) font-medium"
-                      : "text-gray-600"
-                  }`}
-                >
-                  {item}
-                </div>
-              ))}
-            </aside>
-        
-
-            {/* Main Content */}
-            <div className="md:col-span-3 p-6 space-y-6">
-
-              {/* Stats */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <StatCard label="Total Balance" value="$5,650" />
-                <StatCard label="Monthly Savings" value="$260" />
-                <StatCard label="Goal Progress" value="72%" />
-              </div>
-
-              {/* Transactions */}
-              <div className="rounded-xl border p-4">
-                <h4 className="text-sm font-semibold text-gray-800 mb-3">
-                  Recent Activity
-                </h4>
-
-                <ul className="space-y-3">
-                  {[
-                    ["Salary credited", "+ $2,000"],
-                    ["Savings deposit", "- $400"],
-                    ["Emergency withdrawal", "- $150"],
-                  ].map(([label, amount], i) => (
-                    <li
-                      key={i}
-                      className="flex items-center justify-between text-sm"
-                    >
-                      <span className="text-gray-600">{label}</span>
-                      <span className="font-medium text-gray-800">
-                        {amount}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-            </div>
-          </div>
+      {/* Header */}
+      <div className="mb-6 sm:mb-8 flex items-start justify-between gap-4">
+        <div className="min-w-0">
+          <h1 className="text-xl sm:text-3xl font-semibold text-gray-900 truncate">
+            Welcome, {profile?.full_name || user.email} 👋
+          </h1>
+          <p className="text-gray-500 text-xs sm:text-sm mt-1 truncate">{user.email}</p>
+        </div>
+        <div className="flex items-center gap-2 shrink-0">
+          <SetGoalModal />
+          <AddTransactionModal />
+          <LogoutButton />
         </div>
       </div>
-    </Reveal>
+
+      {/* Stat Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6 sm:mb-8">
+        <StatCard label="Total Balance" value={`$${totalBalance.toLocaleString()}`} />
+        <StatCard
+          label="This Month's Savings"
+          value={`$${monthlySavings.toLocaleString()}`}
+          sub="income − expenses this month"
+        />
+        <StatCard
+          label={goal ? `Goal: ${goal.name}` : "Goal Progress"}
+          value={`${goalProgress}%`}
+          sub={goal ? `Target: $${goalTarget.toLocaleString()}` : undefined}
+        />
+      </div>
+
+      {/* Transactions */}
+      <div className="rounded-xl border bg-white p-4 sm:p-6">
+        <h4 className="text-xs sm:text-sm font-semibold text-gray-800 mb-4">Transactions</h4>
+        <TransactionList transactions={transactions ?? []} />
+      </div>
+    </div>
   );
 }
 
-/* ---------- Small Reusable Card ---------- */
-function StatCard({
-  label,
-  value,
-}: {
-  label: string;
-  value: string;
-}) {
+function StatCard({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
-    <div className="rounded-xl border bg-gray-50 p-4">
-      <p className="text-sm text-gray-500">{label}</p>
-      <p className="mt-2 text-2xl font-semibold text-gray-900">
-        {value}
-      </p>
+    <div className="rounded-xl border bg-white p-4">
+      <p className="text-xs sm:text-sm text-gray-500">{label}</p>
+      <p className="mt-2 text-xl sm:text-2xl font-semibold text-gray-900">{value}</p>
+      {sub && <p className="text-xs text-gray-400 mt-1">{sub}</p>}
     </div>
   );
 }
