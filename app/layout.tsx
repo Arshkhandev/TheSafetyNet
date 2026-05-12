@@ -1,5 +1,6 @@
-import "./globals.css";
+import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
+import "./globals.css";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -13,6 +14,11 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
+export const metadata: Metadata = {
+  title: "SafetyNet",
+  description: "Save with discipline, retire with confidence.",
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -20,7 +26,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${playfair.variable}`}>
+      <body className={`${inter.variable} ${playfair.variable} antialiased`}>
         {children}
       </body>
     </html>

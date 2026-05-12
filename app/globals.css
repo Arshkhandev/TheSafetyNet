@@ -1,95 +1,44 @@
 @import "tailwindcss";
 
-
-/* Base font (body & UI) */
-html, body {
-  font-family: var(--font-inter), sans-serif;
-  color: #111;
-  background: #fff;
+@theme {
+  --color-brand: #7c3aed;
+  --color-brand-hover: #6d28d9;
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
 }
 
-/* Luxury headings */
-span,h1, h2, h3, h4, h5, h6 {
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+html, body {
+  font-family: var(--font-inter), sans-serif;
+  background: #ffffff;
+  color: #171717;
+}
+
+h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-playfair), serif;
   font-weight: 600;
   letter-spacing: 0.02em;
 }
 
-/* Optional: buttons & inputs stay clean */
 button, input, textarea {
   font-family: var(--font-inter), sans-serif;
 }
 
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --brand: #f59beb;
-}
-
-/* Replace all violet utilities logically */
-.bg-violet-600 {
-  background-color: var(--brand) !important;
-}
-
-.text-violet-600 {
-  color: var(--brand) !important;
-}
-
-.border-violet-100 {
-  border-color: color-mix(in srgb, var(--brand) 20%, white) !important;
-}
-
-
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
 @keyframes blob {
-  0% {
-    transform: translate(0px, 0px) scale(1);
-  }
-  33% {
-    transform: translate(30px, -20px) scale(1.05);
-  }
-  66% {
-    transform: translate(-20px, 20px) scale(0.95);
-  }
-  100% {
-    transform: translate(0px, 0px) scale(1);
-  }
+  0%   { transform: translate(0px, 0px) scale(1); }
+  33%  { transform: translate(30px, -20px) scale(1.05); }
+  66%  { transform: translate(-20px, 20px) scale(0.95); }
+  100% { transform: translate(0px, 0px) scale(1); }
 }
 
-.animate-blob {
-  animation: blob 14s infinite ease-in-out;
-}
-
-.animation-delay-2000 {
-  animation-delay: 2s;
-}
-
-.animation-delay-4000 {
-  animation-delay: 4s;
-}
+.animate-blob { animation: blob 14s infinite ease-in-out; }
+.animation-delay-2000 { animation-delay: 2s; }
+.animation-delay-4000 { animation-delay: 4s; }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-blob {
-    animation: none;
-  }
+  .animate-blob { animation: none; }
 }

@@ -13,6 +13,7 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "incremental": true,
+    "allowArbitraryExtensions": true,   // 👈 add this line only
     "plugins": [
       {
         "name": "next"
