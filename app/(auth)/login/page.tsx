@@ -5,6 +5,11 @@ import { supabase } from "@/app/lib/superbase";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 
+const brand = "var(--color-brand)";
+const brandLight = "color-mix(in srgb, var(--color-brand) 10%, white)";
+const brandBorder = "color-mix(in srgb, var(--color-brand) 25%, white)";
+const brandShadow = "color-mix(in srgb, var(--color-brand) 8%, transparent)";
+
 export default function LoginPage() {
   const router = useRouter();
   const [email,    setEmail]    = useState("");
@@ -40,12 +45,12 @@ export default function LoginPage() {
   }
 
   return (
-    <div style={{ minHeight: "100vh", background: "#f5f3ff", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px" }}>
+    <div style={{ minHeight: "100vh", background: brandLight, display: "flex", alignItems: "center", justifyContent: "center", padding: "16px" }}>
       <div style={{ width: "100%", maxWidth: "440px" }}>
 
         {/* Logo */}
         <div style={{ textAlign: "center", marginBottom: "32px" }}>
-          <div style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: "48px", height: "48px", borderRadius: "16px", background: "#7c3aed", marginBottom: "16px" }}>
+          <div style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: "48px", height: "48px", borderRadius: "16px", background: brand, marginBottom: "16px" }}>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
               <path d="M12 2L3 7v10l9 5 9-5V7L12 2z" stroke="white" strokeWidth="2" strokeLinejoin="round"/>
               <path d="M12 12l9-5M12 12v10M12 12L3 7" stroke="white" strokeWidth="1.5"/>
@@ -54,12 +59,12 @@ export default function LoginPage() {
           <h1 style={{ fontSize: "24px", fontWeight: 700, color: "#0f0a1e", letterSpacing: "-0.5px", margin: 0 }}>Welcome back</h1>
           <p style={{ color: "#64748b", fontSize: "14px", marginTop: "4px" }}>
             Sign in to continue to{" "}
-            <span style={{ color: "#7c3aed", fontWeight: 500 }}>SafetyNet</span>
+            <span style={{ color: brand, fontWeight: 500 }}>SafetyNet</span>
           </p>
         </div>
 
         {/* Card */}
-        <div style={{ background: "#fff", borderRadius: "20px", border: "1px solid #ede9fe", boxShadow: "0 1px 3px rgba(124,58,237,0.08)", padding: "32px" }}>
+        <div style={{ background: "#fff", borderRadius: "20px", border: `1px solid ${brandBorder}`, boxShadow: `0 1px 3px ${brandShadow}`, padding: "32px" }}>
 
           {/* Error */}
           {error && (
@@ -86,7 +91,7 @@ export default function LoginPage() {
                 onChange={e => { setEmail(e.target.value); setError(""); }}
                 onKeyDown={e => e.key === "Enter" && handleLogin()}
                 style={{ width: "100%", borderRadius: "12px", border: "1px solid #e2e8f0", background: "#fff", padding: "12px 16px", fontSize: "14px", color: "#0f172a", outline: "none", boxSizing: "border-box", transition: "border 0.15s" }}
-                onFocus={e => e.target.style.borderColor = "#7c3aed"}
+                onFocus={e => e.target.style.borderColor = brand}
                 onBlur={e => e.target.style.borderColor = "#e2e8f0"}
               />
             </div>
@@ -95,7 +100,7 @@ export default function LoginPage() {
             <div>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "6px" }}>
                 <label style={{ fontSize: "12px", fontWeight: 500, color: "#374151" }}>Password</label>
-                <Link href="#" style={{ fontSize: "12px", color: "#7c3aed", fontWeight: 500, textDecoration: "none" }}>
+                <Link href="#" style={{ fontSize: "12px", color: brand, fontWeight: 500, textDecoration: "none" }}>
                   Forgot password?
                 </Link>
               </div>
@@ -107,7 +112,7 @@ export default function LoginPage() {
                   onChange={e => { setPassword(e.target.value); setError(""); }}
                   onKeyDown={e => e.key === "Enter" && handleLogin()}
                   style={{ width: "100%", borderRadius: "12px", border: "1px solid #e2e8f0", background: "#fff", padding: "12px 40px 12px 16px", fontSize: "14px", color: "#0f172a", outline: "none", boxSizing: "border-box" }}
-                  onFocus={e => e.target.style.borderColor = "#7c3aed"}
+                  onFocus={e => e.target.style.borderColor = brand}
                   onBlur={e => e.target.style.borderColor = "#e2e8f0"}
                 />
                 <button
@@ -128,9 +133,7 @@ export default function LoginPage() {
             <button
               onClick={handleLogin}
               disabled={loading}
-              style={{ width: "100%", borderRadius: "12px", background: "#7c3aed", border: "none", padding: "13px", fontSize: "14px", fontWeight: 600, color: "#fff", cursor: loading ? "not-allowed" : "pointer", opacity: loading ? 0.6 : 1, marginTop: "4px", transition: "background 0.15s" }}
-              onMouseEnter={e => { if (!loading) e.currentTarget.style.background = "#6d28d9"; }}
-              onMouseLeave={e => { e.currentTarget.style.background = "#7c3aed"; }}
+              style={{ width: "100%", borderRadius: "12px", background: brand, border: "none", padding: "13px", fontSize: "14px", fontWeight: 600, color: "#fff", cursor: loading ? "not-allowed" : "pointer", opacity: loading ? 0.6 : 1, marginTop: "4px", transition: "opacity 0.15s" }}
             >
               {loading ? (
                 <span style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
@@ -172,7 +175,7 @@ export default function LoginPage() {
 
         <p style={{ textAlign: "center", fontSize: "14px", color: "#64748b", marginTop: "24px" }}>
           Don't have an account?{" "}
-          <Link href="/signup" style={{ color: "#7c3aed", fontWeight: 500, textDecoration: "none" }}>
+          <Link href="/signup" style={{ color: brand, fontWeight: 500, textDecoration: "none" }}>
             Sign up free
           </Link>
         </p>

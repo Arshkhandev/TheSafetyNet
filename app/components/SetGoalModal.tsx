@@ -19,17 +19,13 @@ export default function SetGoalModal() {
   const handleSubmit = async () => {
     if (!name || !target) return;
     setLoading(true);
-
     const { data: { user } } = await supabase.auth.getUser();
-
-    // Delete old goal and insert new one
     await supabase.from("goals").delete().eq("user_id", user?.id);
     await supabase.from("goals").insert({
       user_id: user?.id,
       name,
       target_amount: parseFloat(target),
     });
-
     setName("");
     setTarget("");
     setLoading(false);
@@ -42,8 +38,7 @@ export default function SetGoalModal() {
       {/* Trigger Button */}
       <button
         onClick={() => setOpen(true)}
-        className="rounded-lg px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium text-white hover:opacity-90 transition whitespace-nowrap"
-        style={{ backgroundColor: "#7c3aed" }}
+        className="rounded-lg px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium text-white hover:opacity-90 transition whitespace-nowrap bg-brand"
       >
         Set Goal
       </button>
@@ -63,9 +58,7 @@ export default function SetGoalModal() {
 
             {/* Header */}
             <div className="flex items-center justify-between px-6 pt-4 pb-2">
-              <h2 className="text-base font-semibold text-gray-900">
-                Set Savings Goal
-              </h2>
+              <h2 className="text-base font-semibold text-gray-900">Set Savings Goal</h2>
               <button
                 onClick={() => setOpen(false)}
                 className="text-gray-400 hover:text-gray-600 text-xl leading-none"
@@ -87,7 +80,7 @@ export default function SetGoalModal() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   style={{ color: "#111827" }}
-                  className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-violet-500 focus:bg-white transition"
+                  className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-brand focus:bg-white transition"
                 />
               </div>
 
@@ -106,7 +99,7 @@ export default function SetGoalModal() {
                     value={target}
                     onChange={(e) => setTarget(e.target.value)}
                     style={{ color: "#111827" }}
-                    className="w-full rounded-xl border border-gray-200 bg-gray-50 pl-8 pr-4 py-3 text-sm outline-none focus:ring-2 focus:ring-violet-500 focus:bg-white transition"
+                    className="w-full rounded-xl border border-gray-200 bg-gray-50 pl-8 pr-4 py-3 text-sm outline-none focus:ring-2 focus:ring-brand focus:bg-white transition"
                   />
                 </div>
               </div>
@@ -127,12 +120,12 @@ export default function SetGoalModal() {
                 <button
                   onClick={handleSubmit}
                   disabled={loading || !name || !target}
-                  style={{ backgroundColor: "#7c3aed" }}
-                  className="flex-1 rounded-xl py-3 text-sm font-medium text-white hover:opacity-90 disabled:opacity-40 transition"
+                  className="flex-1 rounded-xl py-3 text-sm font-medium text-white bg-brand hover:opacity-90 disabled:opacity-40 transition"
                 >
                   {loading ? "Saving..." : "Save Goal"}
                 </button>
               </div>
+
             </div>
           </div>
         </div>
