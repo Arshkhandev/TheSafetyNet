@@ -8,15 +8,13 @@ export default function Subscription() {
       <section className="relative z-10 py-8 px-4">
         <div className="max-w-6xl mx-auto">
 
-          {/* Heading */}
           <h2 className="text-2xl md:text-3xl font-semibold text-center text-gray-900">
             SIMPLE PRICING, FOR EVERYONE
           </h2>
           <p className="mt-4 text-center text-gray-600 max-w-2xl mx-auto">
-            Start free. Upgrade only when you’re ready.
+            Start free. Upgrade only when you're ready.
           </p>
 
-          {/* Cards */}
           <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-2 max-w-xl mx-4 md:mx-auto">
 
             {/* FREE PLAN */}
@@ -25,7 +23,7 @@ export default function Subscription() {
               <p className="mt-4 text-4xl font-bold text-gray-900">$0</p>
               <p className="mt-2 text-gray-500">Perfect to get started</p>
 
-              <button className="mt-6 w-full rounded-full text-violet-600 border border-gray-300 py-3 text-sm font-medium hover:bg-gray-100 transition">
+              <button className="mt-6 w-full rounded-full text-brand border border-gray-300 py-3 text-sm font-medium hover:bg-gray-100 transition">
                 Get started
               </button>
 
@@ -37,16 +35,16 @@ export default function Subscription() {
             </div>
 
             {/* PRO PLAN */}
-            <div className="rounded-2xl p-8 text-center bg-violet-600  hover:translate-y-2 text-white shadow-xl md:scale-105 transition ">
+            <div className="rounded-2xl p-8 text-center bg-brand hover:translate-y-2 text-white shadow-xl md:scale-105 transition">
               <h3 className="text-lg font-semibold">Pro</h3>
               <p className="mt-4 text-4xl font-bold">$15</p>
-              <p className="mt-2 text-violet-100">All features unlocked</p>
+              <p className="mt-2 text-white/70">All features unlocked</p>
 
-              <button className="mt-6 w-full rounded-full bg-white text-violet-600 py-3 text-sm font-semibold hover:bg-violet-100  cursor-pointer transition">
+              <button className="mt-6 w-full rounded-full bg-white text-brand py-3 text-sm font-semibold hover:bg-brand/10 cursor-pointer transition">
                 Upgrade now
               </button>
 
-              <ul className="mt-8 space-y-3 text-sm text-violet-50 text-left">
+              <ul className="mt-8 space-y-3 text-sm text-white/80 text-left">
                 <li>✓ Unlimited access</li>
                 <li>✓ All premium features</li>
                 <li>✓ Priority support</li>

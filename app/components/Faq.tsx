@@ -33,9 +33,8 @@ export default function FAQSection() {
     <section className="relative py-15 z-10 mb-20 px-4 bg-white">
       <div className="max-w-4xl mx-auto">
 
-        {/* Header */}
         <Reveal>
-          <p className="text-center text-sm font-medium text-violet-600">
+          <p className="text-center text-sm font-medium text-brand">
             Support
           </p>
         </Reveal>
@@ -52,11 +51,9 @@ export default function FAQSection() {
           </p>
         </Reveal>
 
-        {/* FAQ list */}
         <div className="mt-14 border-t px-5 border-gray-200">
           {faqs.map((item, i) => {
             const isOpen = openIndex === i;
-
             return (
               <div key={i} className="border-b border-gray-200">
                 <button
@@ -66,22 +63,18 @@ export default function FAQSection() {
                   <span className="text-sm md:text-base font-medium text-gray-900">
                     {item.q}
                   </span>
-
-                  {/* Chevron */}
                   <span
                     className={`
                       ml-4 flex h-8 w-8 items-center justify-center
-                      rounded-full
-                      text-gray-600
+                      rounded-full text-gray-600
                       transition-all duration-300
-                      ${isOpen ? "rotate-180 text-violet-600" : "group-hover:text-gray-900"}
+                      ${isOpen ? "rotate-180 text-brand" : "group-hover:text-gray-900"}
                     `}
                   >
-                   ⌵
+                    ⌵
                   </span>
                 </button>
 
-                {/* Answer */}
                 <div
                   className={`
                     grid overflow-hidden transition-all duration-300 ease-in-out
@@ -99,43 +92,29 @@ export default function FAQSection() {
           })}
         </div>
 
-      {/* Still have questions */}
-<Reveal>
-  <div className="mt-20 rounded-2xl bg-violet-50/60 px-6 py-12 text-center border border-violet-100">
-    
-    {/* Avatars */}
-    <div className="flex justify-center -space-x-2 mb-4">
-      <div className="h-9 w-9 rounded-full bg-gray-300 border-2 border-white"></div>
-      <div className="h-9 w-9 rounded-full bg-gray-400 border-2 border-white"></div>
-    </div>
-
-    {/* Text */}
-    <h3 className="text-lg font-semibold text-gray-900">
-      Still have questions?
-    </h3>
-
-    <p className="mt-2 text-sm text-gray-600 max-w-md mx-auto">
-      Can’t find the answer you’re looking for? Our team is happy to help you
-      understand SafetyNet better.
-    </p>
-
-    {/* Button */}
-    <div className="mt-6">
-      <a
-        href="mailto:support@safetynet.com"
-        className="
-          inline-flex items-center justify-center
-          rounded-lg bg-violet-600 px-6 py-2.5
-          text-sm font-medium text-white
-          transition hover:bg-violet-700
-        "
-      >
-        Send us an email
-      </a>
-    </div>
-  </div>
-</Reveal>
-
+        <Reveal>
+          <div className="mt-20 rounded-2xl bg-brand/5 px-6 py-12 text-center border border-brand/20">
+            <div className="flex justify-center -space-x-2 mb-4">
+              <div className="h-9 w-9 rounded-full bg-gray-300 border-2 border-white"></div>
+              <div className="h-9 w-9 rounded-full bg-gray-400 border-2 border-white"></div>
+            </div>
+            <h3 className="text-lg font-semibold text-gray-900">
+              Still have questions?
+            </h3>
+            <p className="mt-2 text-sm text-gray-600 max-w-md mx-auto">
+              Can't find the answer you're looking for? Our team is happy to help you
+              understand SafetyNet better.
+            </p>
+            <div className="mt-6">
+              <a
+                href="mailto:support@safetynet.com"
+                className="inline-flex items-center justify-center rounded-lg bg-brand px-6 py-2.5 text-sm font-medium text-white transition hover:bg-brand/80"
+              >
+                Send us an email
+              </a>
+            </div>
+          </div>
+        </Reveal>
 
       </div>
     </section>

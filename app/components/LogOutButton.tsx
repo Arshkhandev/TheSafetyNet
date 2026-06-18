@@ -21,7 +21,7 @@ export default function LogoutButton() {
   return (
     <button
       onClick={handleLogout}
-      className="rounded-lg text-white bg-violet-600 px-4 py-2 text-sm font-medium bg-transition-colors"
+      className="rounded-lg text-white bg-brand px-4 py-2 text-sm font-medium bg-transition-colors"
     >
       Log out
     </button>
